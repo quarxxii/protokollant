@@ -11,4 +11,9 @@
     <Version>0.1.0</Version>
   </PropertyGroup>
 
+  <!-- Erlaubt, die Windows-Projekte (WPF) auch unter Linux zu bauen (Entwicklung/CI-Vorprüfung). -->
+  <PropertyGroup Condition="!$([MSBuild]::IsOSPlatform('Windows'))">
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
 </Project>
