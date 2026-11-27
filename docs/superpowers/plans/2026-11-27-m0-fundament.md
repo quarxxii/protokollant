@@ -58,7 +58,7 @@
 **Interfaces:**
 - Consumes: `AppPaths.LogDirectory`.
 - Produces: `public static class LogSetup` mit
-  `static string Init(string logDirectory)` → gibt das tatsächlich verwendete Log-Verzeichnis zurück, wirft nie;
+  `static string? Init(string logDirectory)` → gibt das tatsächlich verwendete Log-Verzeichnis zurück (`null`, wenn gar kein Datei-Log möglich war), wirft nie;
   `static void Shutdown()` (`Log.CloseAndFlush`).
   Datei `protokollant-.log`, täglich rollend, 14 Dateien behalten, `shared: true`,
   Format `{Timestamp:yyyy-MM-dd HH:mm:ss.fff} [{Level:u3}] {Message:lj}{NewLine}{Exception}`.
