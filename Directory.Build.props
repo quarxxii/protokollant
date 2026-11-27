@@ -6,6 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Deterministic>true</Deterministic>
+    <!-- Debug-Infos in die Dateien einbetten: Stacktraces im Log zeigen Dateinamen und Zeilen. -->
+    <DebugType>embedded</DebugType>
 
     <Product>Protokollant</Product>
     <Version>0.1.0</Version>
