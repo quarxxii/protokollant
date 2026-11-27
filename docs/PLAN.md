@@ -110,21 +110,28 @@ Hell/Dunkel, Einstellungen, README, **Demo-Protokoll** aus Beispieldaten, Gesamt
 
 ## Fortschritt
 
+Stand 2026-11-27. Kernlogik ist umgesetzt und getestet (49 Tests); die Windows-Oberfläche
+für Sammeln, Editor und Export-Buttons fehlt noch.
+
 | Meilenstein | Stand |
 |---|---|
-| M0 Fundament und Lieferkette | **umgesetzt**, siehe unten |
-| M1–M8 | offen |
+| M0 Fundament und Lieferkette | **fertig und auf Windows belegt** (CI: Build, Installer-Lauf, Start-Test) |
+| M1 Sammeln | Logik fertig (Modell, Angabe-Parser, Autosave mit Backup). **Offen:** Leiste, Tray, Hotkeys, Aufnahme |
+| M2 Übersicht und Claude-Paket | Claude-Paket, Bildersammlung, Bildunterschrift-Regeln fertig. **Offen:** OCR, 3-Spalten-Ansicht, Drag & Drop, Versions-Auslesen |
+| M3 Editor | offen |
+| M4 Word-Export | Export fertig (Standardvorlage, OpenXML-validiert, Layout in LibreOffice geprüft). **Offen:** Button in der App |
+| M5 Eigene Vorlage und Abgabe-Check | Abgabe-Check-Logik fertig. **Offen:** eigenes .docx als Vorlage, Vorlagen-Dateien, Oberfläche |
+| M6 PSR-Modus, Zwischenablage | offen (Datenmodell für Textblöcke vorhanden) |
+| M7 Handyfotos, Angabe per OCR | offen |
+| M8 Feinschliff, Demo | Demo-Ausgabe: `docs/demo/` (erzeugt aus Beispieldaten) |
 
-**M0 – was belegt ist und was nicht:**
+**Belegt auf dem Windows-Runner (GitHub Actions):** Installer baut, installiert still, die App
+startet in ca. 2 s, zeichnet das Fenster, Deinstallation entfernt Exe, Startmenü-Eintrag und
+Registry-Eintrag.
 
-- Belegt (hier, Linux): 20 Unit-Tests grün (Pfade, Logging mit Fallback, Startparameter);
-  WPF-Projekt baut ohne Warnungen; Single-File-Publish liefert eine einzelne
-  `Protokollant.exe` (PE32+, x64, ca. 67 MB) mit eingebettetem Icon, Versionsinfo und
-  Manifest (`PerMonitorV2`); PowerShell-Skripte syntaktisch geprüft, Werkzeugcheck läuft.
-- **Noch nicht belegt**: tatsächlicher App-Start, Installer-Build und -Lauf, Windows-CI.
-  Dafür fehlt hier Windows bzw. das GitHub-Remote. Die CI (`.github/workflows/ci.yml`)
-  führt das aus, sobald das Repo auf GitHub liegt; `build\build.ps1` und
-  `build\verify-installer.ps1` tun dasselbe auf deinem PC.
+**Bekannte Grenzen des Word-Exports:** Seitenzahlen im Inhaltsverzeichnis und Abbildungsverzeichnis
+setzt Word beim Öffnen (Rückfrage zur Feldaktualisierung); dunkle Terminal-Bilder werden noch nicht
+invertiert und es gibt noch keine roten Rahmen (beides kommt mit dem Editor, M3).
 
 ## 5. Was ich wo prüfen kann (ehrlich)
 

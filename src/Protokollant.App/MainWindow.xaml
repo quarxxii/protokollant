@@ -6,6 +6,8 @@
         Width="720" Height="420"
         MinWidth="480" MinHeight="300"
         WindowStartupLocation="CenterScreen">
+    <!-- Äußeres Grid ohne Rand: der Smoke-Screenshot soll den Rand mit abbilden. -->
+    <Grid>
     <Grid Margin="32">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -22,5 +24,6 @@
 
         <Button Grid.Row="3" x:Name="OpenLogButton" HorizontalAlignment="Left"
                 Padding="16,8" Content="Logordner öffnen" Click="OnOpenLogClick" />
+    </Grid>
     </Grid>
 </Window>
