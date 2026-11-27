@@ -108,6 +108,24 @@ per OCR übernehmen.
 Hell/Dunkel, Einstellungen, README, **Demo-Protokoll** aus Beispieldaten, Gesamtprüfung
 (Word-Validator, Seitenansicht, Verzeichnisse, Kopf-/Fußzeile).
 
+## Fortschritt
+
+| Meilenstein | Stand |
+|---|---|
+| M0 Fundament und Lieferkette | **umgesetzt**, siehe unten |
+| M1–M8 | offen |
+
+**M0 – was belegt ist und was nicht:**
+
+- Belegt (hier, Linux): 20 Unit-Tests grün (Pfade, Logging mit Fallback, Startparameter);
+  WPF-Projekt baut ohne Warnungen; Single-File-Publish liefert eine einzelne
+  `Protokollant.exe` (PE32+, x64, ca. 67 MB) mit eingebettetem Icon, Versionsinfo und
+  Manifest (`PerMonitorV2`); PowerShell-Skripte syntaktisch geprüft, Werkzeugcheck läuft.
+- **Noch nicht belegt**: tatsächlicher App-Start, Installer-Build und -Lauf, Windows-CI.
+  Dafür fehlt hier Windows bzw. das GitHub-Remote. Die CI (`.github/workflows/ci.yml`)
+  führt das aus, sobald das Repo auf GitHub liegt; `build\build.ps1` und
+  `build\verify-installer.ps1` tun dasselbe auf deinem PC.
+
 ## 5. Was ich wo prüfen kann (ehrlich)
 
 | Wo | Was |

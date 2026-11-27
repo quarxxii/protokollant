@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-tests:
+    name: Core-Tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Tests
+        run: dotnet test tests/Protokollant.Core.Tests -c Release --nologo
+
+  windows:
+    name: Windows (Build, Installer, Start-Test)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Inno Setup bereitstellen
+        shell: pwsh
+        run: |
+          $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+          if (-not $iscc -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup konnte nicht installiert werden.' }
+          }
+
+      - name: Bauen (Tests, Exe, Installer)
+        shell: pwsh
+        run: ./build/build.ps1
+
+      - name: Installer prüfen (installieren, starten, deinstallieren)
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem dist -Filter 'Protokollant-Setup-*.exe' | Select-Object -First 1
+          if (-not $installer) { throw 'Kein Installer in dist gefunden.' }
+          ./build/verify-installer.ps1 -Installer $installer.FullName -WorkDir "$env:RUNNER_TEMP\verify"
+
+      - name: Start-Test der Exe (Fenster als Screenshot)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          $shot = Join-Path $PWD 'artifacts\smoke.png'
+          $app = Start-Process dist/app/Protokollant.exe -ArgumentList '--smoke-screenshot', "`"$shot`"" -PassThru
+          if (-not $app.WaitForExit(60000)) { $app.Kill(); throw 'Start-Test: Zeitüberschreitung (60 s)' }
+          if ($app.ExitCode -ne 0) { throw "Start-Test: Exitcode $($app.ExitCode)" }
+          if (-not (Test-Path $shot)) { throw 'Start-Test: kein Screenshot geschrieben' }
+
+      - name: Logs einsammeln
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts/logs | Out-Null
+          $logs = Join-Path $env:LOCALAPPDATA 'Protokollant\logs'
+          if (Test-Path $logs) { Copy-Item "$logs\*" artifacts/logs -Force }
+          $setupLog = Join-Path $env:RUNNER_TEMP 'verify\setup.log'
+          if (Test-Path $setupLog) { Copy-Item $setupLog artifacts/logs/installer-setup.log -Force }
+
+      - name: Ergebnisse hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: protokollant-windows
+          path: |
+            dist/Protokollant-Setup-*.exe
+            artifacts/smoke.png
+            artifacts/logs/
+          if-no-files-found: warn
+          retention-days: 14
