@@ -1,0 +1,35 @@
+# Build-Ausgaben
+bin/
+obj/
+publish/
+artifacts/
+dist/
+TestResults/
+*.log
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+.vscode/*
+!.vscode/extensions.json
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# Installer-Ausgabe
+Output/
+*.msi
+
+# Lokale Testdaten (echte Protokolle/Angaben nicht versehentlich committen)
+samples-local/
+*.local.json
+
+# Betriebssystem
+Thumbs.db
+desktop.ini
+.DS_Store
